@@ -33,7 +33,7 @@ labels: bug
 
 
 **报错日志**
-WebUI → 日志，搜 `ctx_timer`，把相关几行贴上来：
+WebUI → 日志，搜 `context_timer`，把相关几行贴上来：
 ```
 
 ```

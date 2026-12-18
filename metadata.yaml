@@ -1,5 +1,5 @@
-name: astrbot_plugin_ctx_timer
-display_name: CTEX伴侣
+name: astrbot_plugin_context_timer
+display_name: 上下文闹钟
 short_desc: 到点自动注入上下文，时间一到自动生效，过点自动撤下
 desc: >
   把一段文字在固定时间注入上下文，过点自动撤下。
@@ -9,9 +9,9 @@ desc: >
   · 纯指令管理：添加 / 查看 / 修改 / 开关 / 删除
 
   装上是空的，你不写规则它就不动。
-version: 1.1.8
+version: 1.1.10
 author: 娜莉灵
-repo: https://github.com/naliling/astrbot_plugin_ctx_timer
+repo: https://github.com/AshCond/astrbot_plugin_context_timer
 support_platforms:
   - aiocqhttp
   - qq_official

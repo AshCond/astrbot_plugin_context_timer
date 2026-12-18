@@ -1,15 +1,15 @@
-# CTEX伴侣 · 上下文定时注入（astrbot_plugin_ctx_timer）
+# 上下文闹钟 · 上下文定时注入（astrbot_plugin_context_timer）
 
 > 给 bot 一个「时间表」：**到点自动注入上下文，过点自动撤下。**
 
-作者：**娜莉灵**　|　版本：**1.1.8**　|　平台：AstrBot　|　纯指令，无需 WebUI 配置
+作者：**娜莉灵**　|　版本：**1.1.10**　|　平台：AstrBot　|　纯指令，无需 WebUI 配置
 
-[![GitHub](https://img.shields.io/badge/GitHub-naliling%2Fastrbot__plugin__ctx__timer-181717?logo=github)](https://github.com/naliling/astrbot_plugin_ctx_timer)
-[![Version](https://img.shields.io/badge/version-1.1.8-38bdf8)](https://github.com/naliling/astrbot_plugin_ctx_timer/blob/main/CHANGELOG.md)
-[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/naliling/astrbot_plugin_ctx_timer/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-AshCond%2Fastrbot__plugin__ctx__timer-181717?logo=github)](https://github.com/AshCond/astrbot_plugin_context_timer)
+[![Version](https://img.shields.io/badge/version-1.1.10-38bdf8)](https://github.com/AshCond/astrbot_plugin_context_timer/blob/main/CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/AshCond/astrbot_plugin_context_timer/blob/main/LICENSE)
 [![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.5.7-ff6b6b)](https://astrbot.app)
 
-> 仓库：<https://github.com/naliling/astrbot_plugin_ctx_timer>　·　问题反馈：<https://github.com/naliling/astrbot_plugin_ctx_timer/issues>
+> 仓库：<https://github.com/AshCond/astrbot_plugin_context_timer>　·　问题反馈：<https://github.com/AshCond/astrbot_plugin_context_timer/issues>
 
 ---
 
@@ -17,15 +17,15 @@
 
 ### 1. 装进去
 
-**插件市场（推荐）**：WebUI → 插件 → 插件市场 → 搜「CTEX伴侣」→ 安装 → 重载。
+**插件市场（推荐）**：WebUI → 插件 → 插件市场 → 搜「上下文闹钟」→ 安装 → 重载。
 
-**手动**：把整个 `astrbot_plugin_ctx_timer` 文件夹放进 `AstrBot/data/plugins/`，然后在插件页点「重载插件」。
+**手动**：把整个 `astrbot_plugin_context_timer` 文件夹放进 `AstrBot/data/plugins/`，然后在插件页点「重载插件」。
 
 零第三方依赖，装完即用。需要 AstrBot ≥ 4.5.7。
 
 ### 2. 这个 Bot 要勾上本插件
 
-AstrBot 的插件开关是**每个 Bot 分开的**。如果你的 Bot 是逐条勾选插件（不是「全部启用」），一定要在 WebUI → 插件管理里把「CTEX伴侣」勾上。
+AstrBot 的插件开关是**每个 Bot 分开的**。如果你的 Bot 是逐条勾选插件（不是「全部启用」），一定要在 WebUI → 插件管理里把「上下文闹钟」勾上。
 
 没勾的话，指令会被静默过滤掉，日志里也不报错，表现就是「发了完全没反应」。
 
@@ -256,7 +256,7 @@ ctx test 1         预览这条规则会往上下文里塞什么
 - **会话范围**：全部会话 / 指定群 / 指定用户，逐条设置
 - **多规则并存**：同时命中多条时按编号顺序拼接，带 `<scheduled_context>` 标签，模型分得清
 - **到点提醒**：可选在生效/关闭时往会话发一条提示
-- **持久化**：规则存 `data/plugin_data/astrbot_plugin_ctx_timer/rules.json`，重启、更新插件都不丢
+- **持久化**：规则存 `data/plugin_data/astrbot_plugin_context_timer/rules.json`，重启、更新插件都不丢
 - **零依赖**：只用 AstrBot 内置能力和 Python 标准库
 - **容错**：单条规则数据异常不会影响其它规则，也不会让插件崩溃
 
@@ -298,17 +298,17 @@ ctx test 1         预览这条规则会往上下文里塞什么
 
 ```
 AstrBot 版本：
-插件版本：1.1.8
+插件版本：1.1.10
 平台（QQ/Telegram/...）：
 复现步骤：
 完整指令：
 实际结果：
 期望结果：
-报错日志（WebUI → 日志，搜 ctx_timer）：
+报错日志（WebUI → 日志，搜 context_timer）：
 ```
 
 反馈渠道：
-- GitHub Issues：https://github.com/naliling/astrbot_plugin_ctx_timer/issues
+- GitHub Issues：https://github.com/AshCond/astrbot_plugin_context_timer/issues
 - AstrBot 插件市场评论区
 
 ---

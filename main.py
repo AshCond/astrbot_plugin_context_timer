@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""CTEX伴侣 (astrbot_plugin_ctx_timer)
+"""上下文闹钟 (astrbot_plugin_context_timer)
 
 为每个 Bot 维护一套独立的「定时上下文」规则库：
 每条规则 = 一段注入内容 + 开始时间 + 关闭时间。
 窗口内自动把内容注入 LLM 上下文，窗口外自动撤下。
 
 作者: 娜莉灵
-版本: 1.1.8
+版本: 1.1.10
 """
 
 from __future__ import annotations
@@ -36,8 +36,8 @@ try:
 except Exception:  # pragma: no cover
     get_astrbot_data_path = None  # type: ignore
 
-PLUGIN_NAME = "astrbot_plugin_ctx_timer"
-VERSION = "1.1.8"
+PLUGIN_NAME = "astrbot_plugin_context_timer"
+VERSION = "1.1.10"
 AUTHOR = "娜莉灵"
 
 DEFAULT_TZ = "UTC+3"
@@ -54,7 +54,7 @@ DT_RE = re.compile(r"^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{2})(?::(\d{2}
 NOW_RE = re.compile(r"^now(?:([+-])(\d+)([mhd]))?$", re.IGNORECASE)
 TZ_RE = re.compile(r"^(?:UTC|GMT)?\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?$", re.IGNORECASE)
 
-COMMAND_WORDS = {"ctx", "上下文", "定时上下文", "ctx_timer", PLUGIN_NAME}
+COMMAND_WORDS = {"ctx", "上下文", "定时上下文", "context_timer", PLUGIN_NAME}
 SUB_WORDS = {
     "help", "帮助", "?", "add", "添加", "新建", "list", "列表", "ls",
     "show", "查看", "info", "del", "delete", "删除", "rm", "kk", "hal",
@@ -331,7 +331,7 @@ class RuleStore:
                 if isinstance(raw, dict) and isinstance(raw.get("bots"), dict):
                     self.data = raw
         except Exception as e:
-            logger.error(f"[ctx_timer] 规则库读取失败: {e}")
+            logger.error(f"[context_timer] 规则库读取失败: {e}")
 
     def save(self) -> None:
         try:
@@ -342,7 +342,7 @@ class RuleStore:
             )
             os.replace(tmp, self.path)
         except Exception as e:
-            logger.error(f"[ctx_timer] 规则库写入失败: {e}")
+            logger.error(f"[context_timer] 规则库写入失败: {e}")
 
     # -- 查询 ------------------------------------------------------------- #
     def bot_ids(self) -> list[str]:
@@ -406,7 +406,7 @@ def _admin_only():
     return deco(ptype.ADMIN)
 
 
-@register(PLUGIN_NAME, AUTHOR, "CTEX伴侣：到点自动注入上下文，过点自动撤下，纯指令管理，多 Bot 独立规则库", VERSION)
+@register(PLUGIN_NAME, AUTHOR, "上下文闹钟：到点自动注入上下文，过点自动撤下，纯指令管理，多 Bot 独立规则库", VERSION)
 class CtxTimerPlugin(Star):
     def __init__(self, context: Context, config: Any = None):
         try:
@@ -431,7 +431,7 @@ class CtxTimerPlugin(Star):
                 self._tick_task = None
 
         total = sum(len(v.get("rules", [])) for v in self.store.data.get("bots", {}).values())
-        logger.info(f"[ctx_timer] v{VERSION} 已加载，共 {len(self.store.bot_ids())} 个 Bot / {total} 条规则")
+        logger.info(f"[context_timer] v{VERSION} 已加载，共 {len(self.store.bot_ids())} 个 Bot / {total} 条规则")
 
     # -- 基础 ------------------------------------------------------------- #
     def _cfg(self, key: str, default: Any) -> Any:
@@ -571,7 +571,7 @@ class CtxTimerPlugin(Star):
             if not rules:
                 return
             now = self._now()
-            logger.info(f"[ctx_timer] 注入 {len(rules)} 条规则 -> {self._pid(event)}")
+            logger.info(f"[context_timer] 注入 {len(rules)} 条规则 -> {self._pid(event)}")
             sys_rules = [r for r in rules if r.get("inject") == "system"]
             ctx_rules = [r for r in rules if r.get("inject") != "system"]
 
@@ -587,21 +587,21 @@ class CtxTimerPlugin(Star):
                 else:  # 旧版本兜底
                     req.system_prompt = (getattr(req, "system_prompt", "") or "") + "\n\n" + block
         except Exception as e:
-            logger.error(f"[ctx_timer] 上下文注入失败: {e}")
+            logger.error(f"[context_timer] 上下文注入失败: {e}")
 
     # -- 指令入口 ---------------------------------------------------------- #
     @filter.command("ctx")
     @_admin_only()
     async def cmd_ctx(self, event: AstrMessageEvent):
         """上下文定时注入：帮助"""
-        logger.info(f"[ctx_timer] 收到指令：{event.message_str!r}")
+        logger.info(f"[context_timer] 收到指令：{event.message_str!r}")
         yield event.plain_result(await self._dispatch(event))
 
     @filter.command("上下文")
     @_admin_only()
     async def cmd_ctx_cn(self, event: AstrMessageEvent):
         """上下文定时注入：帮助（中文指令）"""
-        logger.info(f"[ctx_timer] 收到指令：{event.message_str!r}")
+        logger.info(f"[context_timer] 收到指令：{event.message_str!r}")
         yield event.plain_result(await self._dispatch(event))
 
     @filter.event_message_type(filter.EventMessageType.ALL)
@@ -614,7 +614,7 @@ class CtxTimerPlugin(Star):
             except Exception:
                 _adm = "err"
             logger.info(
-                f"[ctx_timer] ALL 处理器被调用：{_raw!r} "
+                f"[context_timer] ALL 处理器被调用：{_raw!r} "
                 f"wake={getattr(event, 'is_at_or_wake_command', None)} admin={_adm} pid={self._pid(event)}"
             )
         if getattr(event, "is_at_or_wake_command", False):
@@ -642,7 +642,7 @@ class CtxTimerPlugin(Star):
             return
         if not self._is_admin(event):
             return
-        logger.info(f"[ctx_timer] 裸指令命中：{text!r}")
+        logger.info(f"[context_timer] 裸指令命中：{text!r}")
         reply = await self._dispatch(event, text=text)
         # 先 yield 让回复进入后面的发送阶段，再停止事件；
         # 反过来会连这一轮的回复一起被丢掉。
@@ -780,7 +780,7 @@ class CtxTimerPlugin(Star):
         try:
             return await fn(event, args)
         except Exception as e:
-            logger.exception(f"[ctx_timer] 指令执行失败: {e}")
+            logger.exception(f"[context_timer] 指令执行失败: {e}")
             return f"执行出错：{e}"
 
     # -- 各指令实现 -------------------------------------------------------- #
@@ -1437,7 +1437,7 @@ class CtxTimerPlugin(Star):
             except asyncio.CancelledError:
                 raise
             except Exception as e:
-                logger.error(f"[ctx_timer] 状态检查失败: {e}")
+                logger.error(f"[context_timer] 状态检查失败: {e}")
             await asyncio.sleep(self._tick_seconds())
 
     async def _check_transitions(self):
@@ -1462,7 +1462,7 @@ class CtxTimerPlugin(Star):
                 try:
                     await self.context.send_message(umo, MessageChain().message(text))
                 except Exception as e:
-                    logger.error(f"[ctx_timer] 提醒发送失败: {e}")
+                    logger.error(f"[context_timer] 提醒发送失败: {e}")
 
     async def terminate(self):
         if self._tick_task and not self._tick_task.done():
@@ -1473,7 +1473,7 @@ class CtxTimerPlugin(Star):
                 pass
 
 
-HELP_TEXT = """CTEX伴侣 v1.1.8 · 到点自动注入上下文，过点自动撤下
+HELP_TEXT = """上下文闹钟 v1.1.10 · 到点自动注入上下文，过点自动撤下
 
 【咋用】
   ctx add 早班 09:00 18:00 现在是工作时间，回复要正式

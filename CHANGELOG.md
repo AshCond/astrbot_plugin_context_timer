@@ -5,6 +5,12 @@
 
 ---
 
+## 1.1.9 - 2026-12-17
+
+### 改动
+- 仓库地址迁移到 AshCond：metadata.yaml 与 README 里的仓库、Issues 链接改为新账号；不改功能、配置与数据结构。
+- 本插件无测试集；`python -m py_compile main.py` 通过。
+
 ## 1.1.8 - 2026-11-05
 
 ### 改动
